@@ -27,4 +27,25 @@ There are 2 types of custom packets:
 
 The difference between these is that a registered one will have a predefined ID and corresponding handler, while an unregistered one will have an ID as a string and is much less efficient because the receiving client will have to find the handler every time it receives such a packet.
 
+So let's explain this with an example:
+
+You have a mod which implements a breakable wall.
+Obviously, when the wall breaks, you want everyone else in the same scene who have this wall to have it break on their side as well.
+To do this, you want to sent a packet with an ID that specifies the data within describes the breaking of a wall.
+If you send a packet with a certain ID of your choice but the rest of the network doesn't know that this ID means a breaking wall, they won't know what to do with it.
+So, you must register this type of packet first.
+Obviously the packet ID but be the same on all clients, everyone must agree that this specific ID means that specific action.
+For this reason we want the server to make the decision as to which ID will be assigned to this specific action.
+So if we are the client, we must ask the server to register a new packet ID for us.
+If we are the server, we can just register it right away.
+
+If you are a client, you can request a registration by calling: ClientSend.RegisterCustomPacketType(string ID)
+Here, you'll want to provide some string identifier that will correspond to the new packet ID.
+This identifier will only be used to identify the registration across client, never used during the communication of this type of packet.
+
+Once the registration is requested, you will want to subscribe to the Mod.CustomPacketHandlerReceived event with a handler with params (string ID, int index)
+In this handler you'll want to check if the string ID is the one you sent with registration, just to make sure that is the one you actually care about.
+If it is the requested one, you'll then want to store the index somewhere.
+This index is the packet ID
+
 - Check if port forwarding is set to both TCP and UDP, not just TCP.
