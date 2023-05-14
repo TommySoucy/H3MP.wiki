@@ -47,5 +47,3 @@ Once the registration is requested, you will want to subscribe to the Mod.Custom
 In this handler you'll want to check if the string ID is the one you sent with registration, just to make sure that is the one you actually care about.
 If it is the requested one, you'll then want to store the index somewhere.
 This index is the packet ID
-
-- Check if port forwarding is set to both TCP and UDP, not just TCP.
