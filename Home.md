@@ -46,4 +46,11 @@ This identifier will only be used to identify the registration across client, ne
 Once the registration is requested, you will want to subscribe to the Mod.CustomPacketHandlerReceived event with a handler with params (string ID, int index)
 In this handler you'll want to check if the string ID is the one you sent with registration, just to make sure that is the one you actually care about.
 If it is the requested one, you'll then want to store the index somewhere.
-This index is the packet ID
+This index is the packet ID, an integer, which corresponds to the index of the handler for this type of packet in the Mod.customPacketHandlers array.
+H3MP will automatically increase the size of the array if the index doesn't fit.
+Once you receive this index, you are responsible for putting your own handler in the array at that index.
+A custom packet handler must be take in argument (int clientID, Packet packet).
+Here the clientID corresponds to the client the packet comes from (Always 0 if you are client since you always receive from the server) and packet is the packet itself.
+
+
+
