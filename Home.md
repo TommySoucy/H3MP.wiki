@@ -39,18 +39,36 @@ For this reason we want the server to make the decision as to which ID will be a
 So if we are the client, we must ask the server to register a new packet ID for us.
 If we are the server, we can just register it right away.
 
-If you are a client, you can request a registration by calling: ClientSend.RegisterCustomPacketType(string ID)
+If you are a client, you can request a registration by calling: **ClientSend.RegisterCustomPacketType(string ID)**
 Here, you'll want to provide some string identifier that will correspond to the new packet ID.
 This identifier will only be used to identify the registration across client, never used during the communication of this type of packet.
 
-Once the registration is requested, you will want to subscribe to the Mod.CustomPacketHandlerReceived event with a handler with params (string ID, int index)
+Once the registration is requested, you will want to subscribe to the **Mod.CustomPacketHandlerReceived** event with a handler with params **(string ID, int index)**
 In this handler you'll want to check if the string ID is the one you sent with registration, just to make sure that is the one you actually care about.
 If it is the requested one, you'll then want to store the index somewhere.
-This index is the packet ID, an integer, which corresponds to the index of the handler for this type of packet in the Mod.customPacketHandlers array.
+This index is the packet ID, an integer, which corresponds to the index of the handler for this type of packet in the **Mod.customPacketHandlers** array.
 H3MP will automatically increase the size of the array if the index doesn't fit.
 Once you receive this index, you are responsible for putting your own handler in the array at that index.
-A custom packet handler must be take in argument (int clientID, Packet packet).
+A custom packet handler must be take in argument **(int clientID, Packet packet)**.
 Here the clientID corresponds to the client the packet comes from (Always 0 if you are client since you always receive from the server) and packet is the packet itself.
 
+In case you are the server, since the server is the one to decide the index of a packet ID, you can simply call **_Server.RegisterCustomPacketType(string handlerID, int clientID = 0)_** and leave clientID to 0.
+This will return the index directly and will also raise the Mod.CustomPacketHandlerReceived event.
+You are still responsible for adding your own handler at that index in the **Mod.customPacketHandlers** array.
+
+Whenever you want to send this packet: 
+You must instantiate a new Packet with the constructor Packet(int ID), the ID being the index in the array, the packet ID.
+You will then need to actually send it using some of the static sender methods available in ClientSend and ServerSend classes.
+These sender methods are called SendTCPData and SendUDPData in ClientSend, and SendTCPData (Overridden), SendUDPData, SendTCPDataToAll (Overridden), SendUDPDataToAll (Overridden), SendUDPDataToClients, and SendTCPDataToClients in ServerSend.
+The ones in ClientSend will simply send the packet to the server through TCP or UDP respectively (Learning about TCP and UDP are left as an exercise for the reader).
+The ones in ServerSend will let you send the packet through TCP or UDP, and all the different versions are there to let you choose exactly to which clients to send it.
+_**Important: When sending a custom packet, you MUST specify that this is a custom packet through the corresponding parameter of the sender method.**_
+_**Every sender method has a bool custom parameter you must set to true.**_
 
 
+Now for unregistered custom packet:
+
+_**Note that this type of custom packet is available for use, but should never really be used. You should always register your packets.**_
+
+By unregistered I mean that such a packet does not have an index with a predetermined handler.
+This means that every time you received such a packet you need to identify it somehow to know what the data should be used for.
