@@ -43,7 +43,7 @@ If we are the server, we can just register it right away.
 
 If you are a client, you can request a registration by calling: **ClientSend.RegisterCustomPacketType(string ID)**
 Here, you'll want to provide some string identifier that will correspond to the new packet ID.
-This identifier will only be used to identify the registration across client, never used during the communication of this type of packet.
+This identifier will only be used to identify the registration across clients, never used during the communication of this type of packet.
 
 Once the registration is requested, you will want to subscribe to the **Mod.CustomPacketHandlerReceived** event with a handler with params **(string ID, int index)**
 In this handler you'll want to check if the string ID is the one you sent with registration, just to make sure that is the one you actually care about.
@@ -73,4 +73,13 @@ _**Every sender method has a bool custom parameter you must set to true.**_
 _**Note that this type of custom packet is available for use, but should never really be used. You should always register your packets.**_
 
 By unregistered I mean that such a packet does not have an index with a predetermined handler.
-This means that every time you received such a packet you need to identify it somehow to know what the data should be used for.
+This means that every time you receive such a packet you need to identify it somehow to know what the data should be used for.
+This makes it particularly slow, hence why it shouldn't be used.
+
+If you still want to use it:<br>
+An unregistered custom packet is one that is instantiated with packet ID -1.<br>
+To use for identification upon receiving this packet, a string identifier should be written at the first piece of data in the packet.<br>
+After this string you can write whatever data you want.<br>
+To send this packet you can use the same sender methods described in the registered packet section above.<br>
+Once the packet is received, _**Mod.GenericCustomPacketReceived**_ event will be raised, to which should be subscribed any mod that expects to receive unregistered custom packets.<br>
+The handler for this event should have parameters (int clientID, string ID, Packet packet), where the string ID is the string read from the packet that should be used to identify it.<br>
