@@ -1,4 +1,4 @@
-## Modding support API
+# Modding support API
 
 H3MP should essentially be seen as a tool to instantiate and synchronize entities across a network of multiple H3VR clients.
 
@@ -8,7 +8,7 @@ There are two main processes that can be used to achieve by another mod:
 
 These two processes are defined in more detail in their respective sections below.
 
-### Custom packets
+## Custom packets
 
 Packets are little chunks of data that are sent over the internet.
 A packet can be given an ID to indicate to a receiving client what they should do with the data within.
@@ -26,6 +26,8 @@ There are 2 types of custom packets:
 2. Unregistered
 
 The difference between these is that a registered one will have a predefined ID and corresponding handler, while an unregistered one will have an ID as a string and is much less efficient because the receiving client will have to find the handler every time it receives such a packet.
+
+### Registered
 
 So let's explain this with an example:
 
@@ -66,7 +68,7 @@ _**Important: When sending a custom packet, you MUST specify that this is a cust
 _**Every sender method has a bool custom parameter you must set to true.**_
 
 
-Now for unregistered custom packet:
+### Unregistered
 
 _**Note that this type of custom packet is available for use, but should never really be used. You should always register your packets.**_
 
