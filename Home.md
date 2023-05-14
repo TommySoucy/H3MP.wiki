@@ -83,3 +83,5 @@ After this string you can write whatever data you want.<br>
 To send this packet you can use the same sender methods described in the registered packet section above.<br>
 Once the packet is received, _**Mod.GenericCustomPacketReceived**_ event will be raised, to which should be subscribed any mod that expects to receive unregistered custom packets.<br>
 The handler for this event should have parameters (int clientID, string ID, Packet packet), where the string ID is the string read from the packet that should be used to identify it.<br>
+
+## TrackedObject system
