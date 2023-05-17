@@ -2,7 +2,7 @@
 
 H3MP should essentially be seen as a tool to instantiate and synchronize entities across a network of multiple H3VR clients.
 
-There are two main processes that can be used to achieve by another mod:
+There are two main processes that can be used to achieve this by another mod:
 1. Custom packets
 2. TrackedObject system
 
