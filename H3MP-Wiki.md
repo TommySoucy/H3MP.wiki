@@ -1,6 +1,6 @@
 # Index
 
-
+* [Modding support API](full-URL-of-wiki-page)
 
 # Modding support API
 
