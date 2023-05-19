@@ -17,6 +17,8 @@ _**To be added**_
 
 A summary of the customization process presented in the videos:
 
+In code, refer to things labelled: `/// CUSTOMIZATION`
+
 There are two main processes that can be used to add mod compatibility by another mod:
 1. Custom packets
 2. TrackedObject system
