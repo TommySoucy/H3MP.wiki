@@ -7,8 +7,6 @@
 - If you get "PatchVerify" errors on start up it means either your game or H3MP is the wrong version.
 - Port forward or hosting solution must support both TCP and UDP
 
-# Sections
-
 # Modding support API
 
 H3MP should essentially be seen as a tool to instantiate and synchronize entities across a network of multiple H3VR clients.
