@@ -11,6 +11,10 @@
 
 **H3MP should essentially be seen as a tool to synchronize data across a network of multiple H3VR clients.**
 
+I suggest watching the H3MP overview videos for in-depth explanation of how the mod and customization works:
+
+_**To be added**_
+
 There are two main processes that can be used to achieve this by another mod:
 1. Custom packets
 2. TrackedObject system
