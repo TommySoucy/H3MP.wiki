@@ -11,7 +11,7 @@
 
 **H3MP should essentially be seen as a tool to synchronize data across a network of multiple H3VR clients.**
 
-I suggest watching the H3MP overview videos for in-depth<br/>explanation of how the mod and customization work: [H3MP In-depth Tech. Overview](https://www.youtube.com/playlist?list=PLihalOcCiwZCuiXGBfpHY48palyNLl9ef)
+I suggest watching the H3MP overview videos for in-depth<br/>explanation of how the mod and customization work, specifically part 3: [H3MP In-depth Tech. Overview](https://www.youtube.com/playlist?list=PLihalOcCiwZCuiXGBfpHY48palyNLl9ef)
 
 A summary of the customization process presented in the videos:
 
